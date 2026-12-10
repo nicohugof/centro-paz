@@ -2,10 +2,10 @@
   "manifest_version": "1.0.0",
   "project": "CPAZ OS",
   "branch": "feat/cpaz-media-os",
-  "created_at": "2026-11-15T14:35:00-03:00",
+  "created_at": "2026-12-10T16:33:29-03:00",
   "database": {
     "path": "data/media_os/media_os.db",
-    "sha256": "2d76e9eda758d8d876e693882b5e4999b9e99db78b6d7be8a8547fd8f7fd7718",
+    "sha256": "b9f072e198bd9c3d3ba68c41c38c28702ade77bf1db1ff66e0488ff2e5df5139",
     "total_items": 28,
     "status_summary": {
       "CLINICAL_QA": 28,
@@ -522,15 +522,15 @@
     }
   ],
   "core_modules": {
-    "media_os/dashboard.py": "04c0da9e443807608941b45d9f56bfb98de973d2e6578e8d9c23048aa4e146cb",
-    "media_os/calendar.py": "39721ad3a086503d044f9f779adf28afe519d6f0fa456e71d34f94301ad59a02",
-    "media_os/privacy.py": "0012ce01fa9c5f727d9598958d8d5a7b9ecc1d7891c8ef93eee5bd87c6c12f86",
-    "media_os/intelligence.py": "890cac4382bfe5106fa1e7d2ef245af52ee7c1551c664833ad79a2117d58b789",
-    "media_os/studio.py": "31d69de8c77c05d194a8c05c580e1a791453f659779ae768b637c7aa062c4e4e",
-    "media_os/storage.py": "ab976f83a4e20266b06934313f1ea85fd558b3afdc8fdb3ac70dd3f86f4114df",
-    "media_os/publishers.py": "08bc123ab3f7e3e3d1545c601890551177f08da3943258edcc533abf5ef2f4ae",
-    "media_os/automation.py": "ec7e30319ff64dfdcc3f813803a80f37fd7909f85b87b4fef1c7a5f2da023be6",
-    "media_os/attribution.py": "a6a177efe125330553768c577c9c7545eb68b77bb869154fb3b792c515eb2e88",
-    "media_os/cli.py": "4edb1e4bb29254f8c368393f7bcbd16f188e974fdd4c4b1045018aa5255fd599"
+    "media_os/dashboard.py": "bddcdc8aeaa62bfb4165dbe34881ae244b7769e162e259e0928f85fcec345bd1",
+    "media_os/calendar.py": "46ddba0562e5449faa19c8532b2e21e383829971cded96ccce2039476d53e4fc",
+    "media_os/privacy.py": "ea513c4932bf12403f5b1cd462cf170ebb7414420b888b14611dc2ca31340b76",
+    "media_os/intelligence.py": "5e40371f06961e417c0d6064f4313a156e196d27edb413a0c1fcabb4be9eb158",
+    "media_os/studio.py": "7344a565076d83c6072ac51f8b19a56a369a1e160a2af3dfdcbcecd33c3a5a6e",
+    "media_os/storage.py": "9c65c9d1c08bdd8487f5632ecbcca9440874b054a242b458b559c504beb5e049",
+    "media_os/publishers.py": "5af6714f66f9be9739d6e168a9cdf3c24a2aa341f92fc0a4ef7dede0e9fc8524",
+    "media_os/automation.py": "7f420c2587e865a66b373e716ab758e959527f587f46eb17c286bb04f0d28e21",
+    "media_os/attribution.py": "a390e74fe46d67c4a5ad390d75cc7ae88bbe4cae4ecf743dd06a4d1e06762777",
+    "media_os/cli.py": "1b0de67ecaacd3adc9d2d5d6fb79617fb808666b7195e7ecd5c48b55d371e775"
   }
 }

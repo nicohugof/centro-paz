@@ -1,0 +1,10 @@
+# CPAZ OS — dependencias Python (entorno local)
+pillow>=10,<12      # integridad y validación de los 28 activos PNG
+numpy               # cálculos del motor de audio/video
+pytest>=8           # suite de pruebas (no requerido en producción)
+
+# Runtime externo (NO se instala con pip):
+#   ffmpeg / ffprobe  → PATH (macOS: /opt/homebrew/bin)
+#   ollama            → 127.0.0.1:11434 con el modelo CPAZ_OLLAMA_MODEL
+#                       (por defecto qwen2.5-coder:0.5b; si falta, el sistema
+#                        cae al motor determinista local sin costo)

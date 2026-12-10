@@ -58,9 +58,19 @@ class OllamaAdapter:
     """Adaptador HTTP hacia Ollama local (127.0.0.1:11434, licencia MIT) con fallback seguro."""
 
     base_url: str = field(default_factory=lambda: os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434"))
-    model: str = field(default_factory=lambda: os.getenv("CPAZ_OLLAMA_MODEL", "qwen2.5-coder:1.5b"))
+    model: str = field(default_factory=lambda: os.getenv("CPAZ_OLLAMA_MODEL", "qwen2.5-coder:0.5b"))
     timeout_sec: float = 8.0
     engine_name: str = "ollama-local"
+
+    def model_installed(self) -> bool:
+        """True si el modelo configurado existe en Ollama (evita fallback silencioso)."""
+        try:
+            with urllib.request.urlopen(f"{self.base_url.rstrip('/')}/api/tags", timeout=1.5) as resp:
+                tags = json.loads(resp.read().decode("utf-8"))
+            nombres = {m.get("name", "") for m in tags.get("models", [])}
+            return self.model in nombres or any(n.split(":")[0] == self.model for n in nombres)
+        except Exception:
+            return False
 
     def is_available(self) -> bool:
         try:
