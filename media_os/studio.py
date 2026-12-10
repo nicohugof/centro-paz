@@ -1,5 +1,5 @@
 """
-Estudio Audiovisual y Edición Desacoplada — CPAZ Media OS.
+Estudio Audiovisual y Edición Desacoplada — CPAZ OS.
 
 ¿Qué es?
 Orquestador sobre los motores existentes (`assets/instagram/*.png`, `assets/videos/*.mp4`,

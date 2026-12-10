@@ -1,5 +1,5 @@
 """
-Persistencia SQLite WAL Local para CPAZ Media OS (Separada 100% de fichas clínicas).
+Persistencia SQLite WAL Local para CPAZ OS (Separada 100% de fichas clínicas).
 
 ¿Qué es?
 Capa mínima de almacenamiento local usando `sqlite3` estándar con modo WAL (`busy_timeout=5000`)

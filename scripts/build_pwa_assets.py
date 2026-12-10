@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generador de activos PWA oficiales para Centro Paz / CPAZ Media OS.
+Generador de activos PWA oficiales para Centro Paz / CPAZ OS.
 Deriva iconos optimizados para iOS/Safari y Android/Chrome a partir de los
 activos de marca oficiales en assets/logo/.
 """
@@ -54,7 +54,7 @@ def generate_manifest():
         "orientation": "portrait-primary",
         "background_color": "#f6f8f6",
         "theme_color": "#2c6e58",
-        "description": "Centro Paz — CPAZ Media OS: Gestión de calendario editorial, atribución y QA clínico.",
+        "description": "Centro Paz — CPAZ OS: Gestión de calendario editorial, atribución y QA clínico.",
         "categories": ["medical", "business", "productivity"],
         "lang": "es-CL",
         "icons": [
@@ -86,7 +86,7 @@ def generate_manifest():
 def generate_service_worker():
     # Service worker seguro: cachea solo shell estático e iconos.
     # NUNCA cachea peticiones de API (/api/*), datos de pacientes ni sesiones.
-    sw_code = """/* Service Worker de Centro Paz / CPAZ Media OS */
+    sw_code = """/* Service Worker de Centro Paz / CPAZ OS */
 const CACHE_NAME = 'cpaz-media-os-v1';
 const STATIC_ASSETS = [
   '/',

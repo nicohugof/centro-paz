@@ -1,6 +1,6 @@
 # Infraestructura y Despliegue — panel.centropaz.cl
 
-Este directorio contiene las configuraciones completas y reproducibles para conectar CPAZ Media OS con el dominio público `panel.centropaz.cl` bajo HTTPS seguro.
+Este directorio contiene las configuraciones completas y reproducibles para conectar CPAZ OS con el dominio público `panel.centropaz.cl` bajo HTTPS seguro.
 
 ---
 
@@ -18,7 +18,7 @@ Dado que `centropaz.cl` ya es gestionado por los servidores de nombres Anycast d
 [Daemon cloudflared en Mac / VPS]
        │
        ▼ (Loopback local 127.0.0.1:8765)
-[CPAZ Media OS (Python 3.14 + launchd)]
+[CPAZ OS (Python 3.14 + launchd)]
 ```
 
 ### Ventajas Operativas:

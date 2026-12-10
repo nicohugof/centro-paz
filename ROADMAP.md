@@ -1,6 +1,6 @@
 # Roadmap — Centro Paz
 
-**Actualizado:** 2026-11-11 · Lanzamiento CPAZ Media OS (rama `feat/cpaz-media-os`).
+**Actualizado:** 2026-11-11 · Lanzamiento CPAZ OS (rama `feat/cpaz-media-os`).
 
 ## Objetivo
 

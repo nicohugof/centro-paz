@@ -33,13 +33,13 @@ No inventes datos faltantes ni elimines, archives o muevas carpetas sin autoriza
 
 ---
 
-## Regla permanente de ingeniería y límites de CPAZ Media OS (2026-11-11)
+## Regla permanente de ingeniería y límites de CPAZ OS (2026-11-11)
 
 En concordancia con la fuente de verdad de Nicola OS (`../nicolas-os/AGENTS.md` §3 y `~/.agents` / `/Users/nigoku/AGENTS.md`):
 
 > **`INVESTIGAR ANTES DE CONSTRUIR. INTEGRAR ANTES DE DUPLICAR. MEDIR ANTES DE AFIRMAR. OPTIMIZAR ANTES DE ESCALAR.`**
 
-Todo desarrollo en `centro-paz` (incluyendo **CPAZ Media OS** en [`docs/MEDIA_OS_ARQUITECTURA_Y_COMPARATIVA.md`](docs/MEDIA_OS_ARQUITECTURA_Y_COMPARATIVA.md)) sigue el protocolo obligatorio de 8 pasos: investigar OSS existente, auditar licencias (`AGPL`/`GPL`/`MIT`/mantenimiento), comparar con capacidades ya presentes en el repo, seleccionar la combinación mínima superior, integrar por interfaces desacopladas, desarrollar solo la capa diferenciadora CPAZ, ejecutar pruebas E2E reales y documentar decisiones.
+Todo desarrollo en `centro-paz` (incluyendo **CPAZ OS** en [`docs/MEDIA_OS_ARQUITECTURA_Y_COMPARATIVA.md`](docs/MEDIA_OS_ARQUITECTURA_Y_COMPARATIVA.md)) sigue el protocolo obligatorio de 8 pasos: investigar OSS existente, auditar licencias (`AGPL`/`GPL`/`MIT`/mantenimiento), comparar con capacidades ya presentes en el repo, seleccionar la combinación mínima superior, integrar por interfaces desacopladas, desarrollar solo la capa diferenciadora CPAZ, ejecutar pruebas E2E reales y documentar decisiones.
 
 **Restricciones inviolables de seguridad y clínica:**
 - **Publicación y cuentas:** prohibido publicar contenido o conectar cuentas/APIs pagadas sin `AUTORIZO` explícito (`PUBLICAR <ID>`).

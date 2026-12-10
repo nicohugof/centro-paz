@@ -27,7 +27,7 @@ def print_menu():
     print(" 7. 🎯  Tablero Clínico de Ingresos y Meta de 100 Pacientes (Seguimiento Real)")
     print(" 8. 📊  Ver Playbooks de Crecimiento (Google Ads, Encuadrado, Mapas, Alianzas)")
     print(" 9. 🎨  Renderizar las 28 Infografías a PNG (1080x1350)")
-    print(" M. 🧠  CPAZ Media OS (Auditoría OSS, Aprobaciones y Dashboard Ejecutivo Local)")
+    print(" M. 🧠  CPAZ OS (Auditoría OSS, Aprobaciones y Dashboard Ejecutivo Local)")
     print(" 0. 🚪  Salir")
     print("=" * 75 + "\n")
 

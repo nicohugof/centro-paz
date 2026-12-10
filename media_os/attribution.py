@@ -1,5 +1,5 @@
 """
-Analítica Privacy-First y Atribución Comercial sin PII — CPAZ Media OS.
+Analítica Privacy-First y Atribución Comercial sin PII — CPAZ OS.
 
 ¿Qué es?
 Motor local de construcción de enlaces UTM compatibles con `app.js` (`getUTMContext()`),

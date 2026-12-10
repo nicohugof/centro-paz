@@ -1,12 +1,12 @@
-# Manual de Operación y PWA en iPhone — CPAZ Media OS
+# Manual de Operación y PWA en iPhone — CPAZ OS
 
-Este manual guía a Nicolás y al equipo de Centro Paz para operar el dashboard de CPAZ Media OS desde el iPhone y cualquier computador de manera autónoma, profesional y segura, sin requerir asistencia técnica continua.
+Este manual guía a Nicolás y al equipo de Centro Paz para operar el dashboard de CPAZ OS desde el iPhone y cualquier computador de manera autónoma, profesional y segura, sin requerir asistencia técnica continua.
 
 ---
 
 ## 1. ¿Cómo Ingresar al Panel desde el iPhone?
 
-CPAZ Media OS dispone de dos vías de acceso seguro:
+CPAZ OS dispone de dos vías de acceso seguro:
 
 ### Vía A: Acceso Privado Directo mediante Tailscale (Disponible de Inmediato)
 Como tu iPhone (`100.89.124.62`) y tu Mac (`100.109.254.61`) forman parte de tu red privada segura Tailscale:
@@ -26,7 +26,7 @@ Una vez enlazado el túnel de Cloudflare ([ver guía de despliegue](file:///User
 
 ## 2. Instalación en la Pantalla de Inicio del iPhone (PWA Standalone)
 
-CPAZ Media OS está configurado como una **Progressive Web App (PWA)** nativa para iOS:
+CPAZ OS está configurado como una **Progressive Web App (PWA)** nativa para iOS:
 
 1. Abre la URL en **Safari** (obligatorio en iOS para instalar PWAs).
 2. Pulsa el botón **Compartir** en la barra inferior (el cuadrado con la flecha hacia arriba).

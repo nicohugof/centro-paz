@@ -1,4 +1,4 @@
-# CPAZ Media OS — Auditoría, Matriz Comparativa OSS y Arquitectura Seleccionada
+# CPAZ OS — Auditoría, Matriz Comparativa OSS y Arquitectura Seleccionada
 
 **Fecha:** 2026-11-11  
 **Proyecto:** Centro Paz (`centro-paz` / `www.centropaz.cl`)  
@@ -19,7 +19,7 @@ Antes de seleccionar herramientas externas, se auditó físicamente el repositor
 | **Publicación Social** | `agent/auto_publisher.py` (Meta Graph API multi-slot feed/reel + `--dry-run`). **Brecha detectada:** carece de máquina de estados de aprobación humana (`PUBLICAR <ID>`/`AUTORIZO`) por ítem; además `VIDEOS_CATALOG[2]` tiene typo menor en arancel copiado (` .000`). | Riesgo si se conectara token vivo sin gate humano. | **ENVOLVER CON GATE ESTRICTO** (`ApprovalRequiredError` + dry-run default). |
 | **Automatización** | `agent/n8n_cpaz_workflow.json` + instancia **n8n ya activa en Oracle VPS** (`n8n-n8n-1:5678`). **Brecha detectada:** el workflow actual lee un catálogo plano sin exigir filtro `APPROVED`. | Sin cron productivo conectado aún a Meta. | **REUTILIZAR `n8n` existente** vía exportador aprobado-only. |
 | **Atribución Web** | `app.js` (`getUTMContext()` y `trackCPAZEvent()` para `utm_source`, `utm_campaign`, `utm_medium`, `utm_content`, `ref`, `c` en WhatsApp CTA `+56 9 6516 3893`). | Implementado en web estática GitHub Pages (`www.centropaz.cl`). | **COMPATIBILIZAR** con generador UTM y ledger anónimo SQLite. |
-| **Datos Clínicos** | `data/patient_intakes.json` (`patients: []`, gitignored) y `agent/patient_intake_manager.py`. | Estándar clínico privado Ley N° 19.628. | **AISLAMIENTO ABSOLUTO** (CPAZ Media OS tiene prohibido leer/escribir este archivo). |
+| **Datos Clínicos** | `data/patient_intakes.json` (`patients: []`, gitignored) y `agent/patient_intake_manager.py`. | Estándar clínico privado Ley N° 19.628. | **AISLAMIENTO ABSOLUTO** (CPAZ OS tiene prohibido leer/escribir este archivo). |
 | **Tests Existentes** | `agent/test_full_suite_e2e.py` (**7/7 PASS**, 54 páginas HTML), `agent/audit_directory_consistency.py` (**64/64 PASS**). | Verde al 100%. | **MANTENER VERDE 100%**. |
 
 ---
@@ -33,7 +33,7 @@ Antes de seleccionar herramientas externas, se auditó físicamente el repositor
 
 ## 3. Matriz Comparativa Open Source y Revisión de Licencias
 
-| Proyecto / Herramienta | Capacidad Principal | Stack / Huella RAM | Licencia | Obligaciones / Riesgos Legales y Operativos | Decisión CPAZ Media OS |
+| Proyecto / Herramienta | Capacidad Principal | Stack / Huella RAM | Licencia | Obligaciones / Riesgos Legales y Operativos | Decisión CPAZ OS |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **OpenPost** (`getopenpost/openpost`) | Estudio gráfico/carrusel/video + scheduling + MCP `openpost-agent-plugin`. | TS + Go + Svelte + SQLite / Docker (~500–900 MB). | **AGPL-3.0** | Copyleft de red fuerte: si se expone como servicio en red modificado, obliga a liberar código completo bajo AGPL-3.0. Duplica `marketing_agent.py` + `video_engine`. | **Contrato adaptador futuro (deshabilitado)**. No instalar en MVP ni en Oracle. |
 | **BrightBean Studio** (`brightbeanxyz/brightbean-studio`) | Estudio social self-hosted (10+ APIs), Kanban editorial, calendario drag-and-drop y links de aprobación por 30 días. | Python / Django 5 + HTMX + Postgres (~500 MB–1.5 GB). | **AGPL-3.0** | Requiere Django + Postgres adicional; copyleft AGPL-3.0 si se opera como SaaS multiusuario. Solapa calendario/aprobaciones sin aportar QA clínico CPAZ ni aislamiento de fichas. | **Referencia arquitectónica + contrato adaptador externo opcional detrás de VPN**. No duplicar stack. |
@@ -48,7 +48,7 @@ Antes de seleccionar herramientas externas, se auditó físicamente el repositor
 
 ---
 
-## 4. Arquitectura Mínima Seleccionada (CPAZ Media OS)
+## 4. Arquitectura Mínima Seleccionada (CPAZ OS)
 
 Combinación mínima que entrega el **100% de las 10 capacidades solicitadas**, con **0 servidores nuevos pesados**, **`$0/mes` de APIs pagadas** y **cero riesgo AGPL/GPL en producción**:
 
@@ -62,7 +62,7 @@ flowchart LR
     CAL -- "Solo estado APPROVED" --> PUB["PublisherAdapter Desacoplado<br/>(DryRunLocalPublisher default / Meta wrap)"]
     CAL -- "Solo estado APPROVED" --> AUTO["Puente Automatización n8n<br/>(agent/n8n_cpaz_workflow.json)"]
     APPJS["www.centropaz.cl (app.js UTM)"] --> ATTR["Atribución Comercial & Analítica Anónima<br/>(media_os/attribution.py - 0 PII)"]
-    CAL --> DASH["Dashboard Ejecutivo CPAZ Media OS<br/>(tools/cpaz_media_os_dashboard.html)"]
+    CAL --> DASH["Dashboard Ejecutivo CPAZ OS<br/>(tools/cpaz_media_os_dashboard.html)"]
     ATTR --> DASH
     STUDIO --> DASH
     INTEL --> DASH

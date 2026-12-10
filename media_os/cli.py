@@ -1,5 +1,5 @@
 """
-CLI Unificada de CPAZ Media OS (`python3 -m media_os.cli`).
+CLI Unificada de CPAZ OS (`python3 -m media_os.cli`).
 """
 
 from __future__ import annotations
@@ -61,7 +61,7 @@ def run_demo_e2e(
         qa_item["item_id"],
         approval_token=f"PUBLICAR {qa_item['item_id']}",
         reviewer="Nicolas",
-        reason="Piloto E2E CPAZ Media OS verificado",
+        reason="Piloto E2E CPAZ OS verificado",
     )
     scheduled = calendar.schedule_item(approved["item_id"], scheduled_for="2026-11-12T18:30:00-03:00")
 
@@ -207,7 +207,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         interactive_menu()
         return 0
 
-    parser = argparse.ArgumentParser(description="CPAZ Media OS CLI")
+    parser = argparse.ArgumentParser(description="CPAZ OS CLI")
     sub = parser.add_subparsers(dest="command", required=True)
 
     sub.add_parser("audit", help="Audita base clínica, activos, FFmpeg/Ollama y matriz OSS")

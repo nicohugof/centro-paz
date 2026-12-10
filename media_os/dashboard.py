@@ -1,8 +1,8 @@
 """
-Dashboard Ejecutivo CPAZ Media OS (HTML Autocontenido + Servidor Local Loopback).
+Dashboard Ejecutivo CPAZ OS (HTML Autocontenido + Servidor Local Loopback).
 
 ¿Qué es?
-Consolidación visual y JSON de las 10 capacidades de CPAZ Media OS: inteligencia estratégica,
+Consolidación visual y JSON de las 10 capacidades de CPAZ OS: inteligencia estratégica,
 investigación, creación audiovisual, edición, calendario editorial, puerta de aprobación humana,
 automatización n8n, analítica sin PII, atribución comercial y matriz de licencias OSS.
 
@@ -235,7 +235,7 @@ def build_dashboard_html(
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png" />
-  <title>Centro Paz — CPAZ Media OS</title>
+  <title>Centro Paz — CPAZ OS</title>
   <style>
     :root {{
       --bg: #f6f8f6;
@@ -403,7 +403,7 @@ def build_dashboard_html(
       <div style="display: flex; align-items: center; gap: 16px;">
         <img src="/icons/icon-192x192.png" alt="Centro Paz" style="width: 52px; height: 52px; border-radius: 14px; box-shadow: 0 2px 10px rgba(44,110,88,0.18); flex-shrink: 0;" />
         <div>
-          <h1>Centro Paz — CPAZ Media OS</h1>
+          <h1>Centro Paz — CPAZ OS</h1>
           <p class="sub">
             Centro Paz · Valentina Castro Núñez (SIS Nº 667344) · Salvador 2302, Ñuñoa &amp; Online Chile ·
             WhatsApp +56 9 6516 3893 · Arancel $45.000 CLP · www.centropaz.cl
@@ -489,7 +489,7 @@ def build_dashboard_html(
     </section>
 
     <footer>
-      CPAZ Media OS · Principio Rector: Investigar antes de construir · Integrar antes de duplicar · Medir antes de afirmar · Optimizar antes de escalar.
+      CPAZ OS · Principio Rector: Investigar antes de construir · Integrar antes de duplicar · Medir antes de afirmar · Optimizar antes de escalar.
     </footer>
   </div>
   <div id="toast" class="toast"></div>
@@ -655,7 +655,7 @@ def render_dashboard_html(
 
 
 def build_dashboard_login_html(*, nonce: str = "") -> str:
-    """Genera la interfaz HTML minimalista de bloqueo para el Dashboard de CPAZ Media OS.
+    """Genera la interfaz HTML minimalista de bloqueo para el Dashboard de CPAZ OS.
     
     No expone ningún dato confidencial, métrica de facturación ni token en claro.
     """
@@ -788,7 +788,7 @@ def build_dashboard_login_html(*, nonce: str = "") -> str:
       <img src="/icons/icon-192x192.png" alt="Centro Paz" />
     </div>
     <h1>Centro Paz</h1>
-    <p>CPAZ Media OS · Acceso Protegido. Ingrese el token de sesión para desbloquear el Dashboard.</p>
+    <p>CPAZ OS · Acceso Protegido. Ingrese el token de sesión para desbloquear el Dashboard.</p>
     <div class="form-group">
       <label for="tokenInput">Token de Sesión</label>
       <input type="password" id="tokenInput" placeholder="Token efímero de 48 caracteres..." autocomplete="off" />
@@ -1345,7 +1345,7 @@ def serve_loopback(
         session_token=session_token,
     )
     tok_len = len(getattr(server, "session_token", "") or "")
-    print(f"CPAZ Media OS Dashboard en http://{host}:{port}")
+    print(f"CPAZ OS Dashboard en http://{host}:{port}")
     print(f"Token de sesión configurado: ({tok_len} caracteres, protegido en ~/.cpaz/media_os_token)")
     try:
         server.serve_forever()

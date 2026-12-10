@@ -1,5 +1,5 @@
 """
-Suite E2E Real de CPAZ Media OS (Centro Paz).
+Suite E2E Real de CPAZ OS (Centro Paz).
 
 Valida con ejecutores y artefactos reales:
 1. Firewall de privacidad clínica (Ley N° 19.628) y aislamiento absoluto de `data/patient_intakes.json`.
@@ -241,7 +241,7 @@ def test_utm_attribution_full_e2e_and_dashboard(tmp_path):
     snap = build_executive_snapshot(db_path=db_file, probe_videos=True)
     dash_path = render_dashboard_html(snap, output_path=tmp_path / "dashboard.html")
     html_text = dash_path.read_text(encoding="utf-8")
-    assert "CPAZ Media OS" in html_text
+    assert "CPAZ OS" in html_text
     assert "667344" in html_text
     assert "AGPL-3.0" in html_text
     assert "+56 9 6516 3893" in html_text
@@ -277,7 +277,7 @@ def test_dashboard_server_tailscale_and_client_guard(tmp_path):
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=5) as resp:
             assert resp.status == 200
             body = resp.read().decode("utf-8")
-            assert "CPAZ Media OS" in body
+            assert "CPAZ OS" in body
         # /api/snapshot sin autenticación debe responder 401 Unauthorized
         with pytest.raises(urllib.error.HTTPError) as exc_info:
             urllib.request.urlopen(f"http://127.0.0.1:{port}/api/snapshot", timeout=5)
@@ -603,7 +603,7 @@ def test_dashboard_server_security_protections(tmp_path):
         with urllib.request.urlopen(req_auth_cookie, timeout=5) as resp1:
             assert resp1.status == 200
             dash_body = resp1.read().decode("utf-8")
-            assert "28 Temas" in dash_body or "CPAZ Media OS" in dash_body
+            assert "28 Temas" in dash_body or "CPAZ OS" in dash_body
             assert f'meta name="cpaz-csrf-token" content="{csrf_token}"' in dash_body
             assert "cpaz-session-token" not in dash_body
             assert srv.session_token not in dash_body

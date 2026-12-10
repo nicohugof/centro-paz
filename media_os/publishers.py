@@ -1,5 +1,5 @@
 """
-Adaptadores Desacoplados de Publicación en Redes — CPAZ Media OS.
+Adaptadores Desacoplados de Publicación en Redes — CPAZ OS.
 
 ¿Qué es?
 Protocolo `PublisherAdapter` y sus implementaciones desacopladas:

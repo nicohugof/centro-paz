@@ -2,7 +2,7 @@
 
 Lee `ROADMAP.md`, `ESTADO_ACTUAL.md`, `README.md` y documentación clínica. Conserva `video_engine/public/`: no borrar, reemplazar ni incluir accidentalmente. Usa dry-run hasta autorización. Todo contenido público exige QA clínico/marca y `PUBLICAR <ID>`; no automatizar WhatsApp clínico ni documentar datos de pacientes.
 
-**Estado Actual de CPAZ Media OS (`feat/cpaz-media-os`):**
+**Estado Actual de CPAZ OS (`feat/cpaz-media-os`):**
 - Módulo funcional completo con 28 contenidos clínicos sembrados y auditados (28/28 PASS, 28 infografías PNG verificadas físicamente e indexadas en `docs/INTEGRITY_MANIFEST_PR15.json`).
 - Submenú interactivo en `python3 cpaz.py` (opción `M`).
 - Dashboard interactivo en `tools/cpaz_media_os_dashboard.html` y servidor local `python3 -m media_os.cli serve` con arquitectura de seguridad de nivel bancario:
@@ -43,7 +43,7 @@ Lee `ROADMAP.md`, `ESTADO_ACTUAL.md`, `README.md` y documentación clínica. Con
     2. Si el servicio no responde, verificar el estado con `bash scripts/media_os_service.sh status`.
     3. Para forzar reanudación limpia: ejecutar `bash scripts/media_os_service.sh restart`.
     4. Si se desinstaló el daemon de macOS: re-vincularlo con `bash scripts/media_os_service.sh install-launchd`.
-  * Acceso directo de escritorio: `tools/CPAZ Media OS.webloc` y en `~/Desktop/CPAZ Media OS.webloc` (apuntando a `http://127.0.0.1:8765/`).
+  * Acceso directo de escritorio: `tools/CPAZ OS.webloc` y en `~/Desktop/CPAZ OS.webloc` (apuntando a `http://127.0.0.1:8765/`).
   * Token persistente de usuario con permisos `0600` en `~/.cpaz/media_os_token`.
 - Pull Request #15 abierto y listo para revisión clínica final de Valentina antes del merge a `main`.
 

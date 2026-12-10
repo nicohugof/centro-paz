@@ -1,5 +1,5 @@
 """
-Calendario Editorial y Puerta Obligatoria de Aprobación — CPAZ Media OS.
+Calendario Editorial y Puerta Obligatoria de Aprobación — CPAZ OS.
 
 ¿Qué es?
 Máquina de estados persistida en SQLite WAL (`DRAFT -> CLINICAL_QA -> APPROVED -> SCHEDULED -> PUBLISHED_DRYRUN | REJECTED`)

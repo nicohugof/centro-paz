@@ -1,5 +1,5 @@
 """
-Puente de Automatización Desacoplado (n8n Existente / Webhook Compatible) — CPAZ Media OS.
+Puente de Automatización Desacoplado (n8n Existente / Webhook Compatible) — CPAZ OS.
 
 ¿Qué es?
 Exportador de colas y contratos webhook compatibles con la instancia existente de `n8n` en Oracle

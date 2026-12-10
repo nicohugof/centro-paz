@@ -1,5 +1,5 @@
 """
-Inteligencia Estratégica, Investigación Clínica y QA Editorial — CPAZ Media OS.
+Inteligencia Estratégica, Investigación Clínica y QA Editorial — CPAZ OS.
 
 ¿Qué es?
 Capa diferenciadora que reutiliza la base de conocimiento clínica existente de Centro Paz

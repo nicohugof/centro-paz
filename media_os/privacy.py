@@ -1,5 +1,5 @@
 """
-Firewall de Privacidad Clínica y Aislamiento (Ley N° 19.628) — CPAZ Media OS.
+Firewall de Privacidad Clínica y Aislamiento (Ley N° 19.628) — CPAZ OS.
 
 ¿Qué es?
 Barrera determinista de validación de datos y rutas que garantiza que ninguna pieza de
@@ -22,7 +22,7 @@ from typing import Any
 PUBLIC_OFFICIAL_PHONE_DIGITS = frozenset({"56965163893"})
 PUBLIC_OFFICIAL_EMAILS = frozenset({"contacto.centropaz@gmail.com"})
 
-# Archivos/carpetas clínicos estrictamente prohibidos para CPAZ Media OS
+# Archivos/carpetas clínicos estrictamente prohibidos para CPAZ OS
 FORBIDDEN_CLINICAL_FILENAMES = frozenset(
     {
         "patient_intakes.json",

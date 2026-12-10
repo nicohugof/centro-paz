@@ -1,5 +1,5 @@
 """
-CPAZ Media OS — Plataforma Desacoplada de Marketing, Contenido y Atribución sin PII.
+CPAZ OS — Plataforma Desacoplada de Marketing, Contenido y Atribución sin PII.
 
 Cumple la Regla Permanente de Integración Inteligente:
 INVESTIGAR ANTES DE CONSTRUIR. INTEGRAR ANTES DE DUPLICAR. MEDIR ANTES DE AFIRMAR. OPTIMIZAR ANTES DE ESCALAR.
