@@ -1,6 +1,10 @@
 User-agent: *
 Allow: /
 
+# Herramientas internas: se permite el rastreo para que Google lea
+# la etiqueta noindex de cada página y las saque del índice.
+# Bloquear /tools/ impediría ver ese noindex.
+
 # Rastreo de Motores de IA y Búsqueda Conversacional
 User-agent: GPTBot
 Allow: /
