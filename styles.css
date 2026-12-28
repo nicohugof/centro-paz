@@ -1003,7 +1003,6 @@ a:hover {
 .therapist-portrait {
   background: linear-gradient(135deg, var(--rosado) 0%, #FFF 100%);
   border-radius: var(--radius-lg);
-  aspect-ratio: 4/5;
   border: 1px solid var(--borde-suave);
   display: flex;
   flex-direction: column;
@@ -5055,14 +5054,23 @@ footer .cpaz-trust-note,
   margin-top: 24px;
 }
 
+#valentina-foto {
+  display: block;
+  width: min(280px, 100%);
+  margin: 0 auto 16px;
+}
+
 .therapist-photo {
   width: 100%;
   max-width: 280px;
   height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  object-position: center;
   border-radius: var(--radius-md);
-  margin-bottom: 16px;
+  margin: 0 auto 16px;
+  display: block;
+  background: #fff;
 }
 
 .therapist-welcome-video {

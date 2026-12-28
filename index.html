@@ -53,7 +53,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Nunito+Sans:ital,opsz,wght@0,6..12,300..900;1,6..12,300..900&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="styles.css?v=20261228.1">
+  <link rel="stylesheet" href="styles.css?v=20261228.2">
   
   <!-- Google Rich Results & Knowledge Graph Multi-Schema -->
   <script type="application/ld+json">
@@ -135,6 +135,7 @@
           "name": "Valentina Castro Núñez",
           "jobTitle": "Psicóloga Clínica",
           "identifier": "SIS-667344",
+          "image": "https://www.centropaz.cl/assets/valentina/foto.jpg",
           "description": "Psicóloga clínica titulada (Registro SIS Nº 667344). Especialista en Hipnosis Ericksoniana, Técnicas de Mindfulness, Arteterapia, Ansiedad, Depresión y Psicodiagnósticos."
         },
         "sameAs": [
@@ -435,16 +436,10 @@
       <div class="therapist-full-grid">
         <div class="therapist-photo-frame">
           <div class="therapist-portrait">
-            <!-- FOTO REAL: cuando llegue, guardar el archivo en assets/valentina/foto.jpg
-                 (o foto.webp) y reemplazar el monograma VC por:
-                 <img class="therapist-photo" src="assets/valentina/foto.jpg"
-                      alt="Valentina Castro Núñez, psicóloga clínica de Centro Paz"
-                      width="320" height="400" loading="lazy" decoding="async">
-                 Mientras no exista la foto, se mantiene el avatar de iniciales. -->
-            <div class="portrait-monogram" id="valentina-foto">
-              <span aria-hidden="true">VC</span>
-              <span class="visually-hidden">Valentina Castro Núñez</span>
-            </div>
+            <picture id="valentina-foto">
+              <source srcset="assets/valentina/foto.webp" type="image/webp">
+              <img class="therapist-photo" src="assets/valentina/foto.jpg" alt="Valentina Castro Núñez, psicóloga clínica de Centro Paz" width="400" height="400" loading="lazy" decoding="async">
+            </picture>
             <h3 style="font-size:1.5rem; margin-bottom:4px;">Valentina Castro Núñez</h3>
             <p style="color:var(--verde-dark); font-weight:700; font-size:1rem;">Psicóloga Clínica</p>
             <p style="font-size:0.95rem; color:var(--burdeo-dark); font-weight:800; margin-top:6px;">Registro SIS Nº 667344</p>
