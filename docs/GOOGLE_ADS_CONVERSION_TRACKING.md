@@ -14,11 +14,11 @@ Este documento establece la arquitectura, taxonomía de eventos y procedimiento 
                                                 │
           ┌─────────────────────────────────────┴─────────────────────────────────────┐
           │                                                                           │
-          ▼ (Interacciones en Web)                                                    ▼ (Clic en WhatsApp)
-  [ Eventos de Comportamiento ]                                                [ Evento Principal: generate_lead ]
-  • complete_triage                                                            • Valor: $45.000 CLP
-  • calculate_reimbursement                                                    • Destino: +56 9 6516 3893
-  • filter_library                                                             • Atención: Valentina Castro (100% Humana)
+          ▼ (Interacciones en Web)                                                    ▼ (Clic en WhatsApp o correo)
+  [ Eventos de intención ]                                                     [ Evento Principal: generate_lead ]
+  • schedule_cta (botón de agendar, sin salir del sitio)                       • lead_type: whatsapp | email
+  • Sin motivo clínico, sin Isapre y sin texto del mensaje                     • Valor WhatsApp: $45.000 CLP
+                                                                               • Destino: +56 9 6516 3893 / contacto.centropaz@gmail.com
           │                                                                           │
           └─────────────────────────────────────┬─────────────────────────────────────┘
                                                 │
@@ -35,45 +35,51 @@ Este documento establece la arquitectura, taxonomía de eventos y procedimiento 
 
 ---
 
-## 2. Taxonomía de Eventos Técnicos Implementados en `app.js`
+## 2. Taxonomía de Eventos Técnicos (`assets/ga-events.js`)
 
-La capa de aplicación cuenta con un despachador unificado (`trackCPAZEvent`) que envía los eventos en paralelo a `window.dataLayer` y a `gtag()`:
+Los clics se miden en el navegador y se envían a GA4 con `gtag()`. El evento no incluye el texto del enlace, la URL con el mensaje precargado, el motivo del orientador ni la Isapre.
 
 ### A. Conversión Principal (Macro-Conversión)
 
 | Nombre del Evento | Parámetros Enviados | Criterio de Activación | Rol en Google Ads |
 | :--- | :--- | :--- | :--- |
-| `generate_lead` | `lead_type: "whatsapp"`<br>`lead_source: string`<br>`element_text: string`<br>`value: 45000`<br>`currency: "CLP"` | Clic en cualquier botón que dirija a WhatsApp (+56 9 6516 3893). | **Acción Principal de Conversión** (Bidding). |
+| `generate_lead` | `lead_type: "whatsapp"`<br>`cta_id: nav \| banner \| float \| sticky \| footer \| inline`<br>`value: 45000`<br>`currency: "CLP"` | Clic en un enlace al WhatsApp de Centro Paz (`wa.me/56965163893`), incluidos los botones que `app.js` reescribe con `data-wa-action`. | **Acción Principal de Conversión** (Bidding). |
+| `generate_lead` | `lead_type: "email"`<br>`cta_id` (misma ubicación) | Clic en `mailto:contacto.centropaz@gmail.com`. | Contacto secundario. No lleva valor monetario. |
 
-### B. Micro-Conversiones (Intención y Engagement)
+### B. Intención de agendamiento
 
 | Nombre del Evento | Parámetros Enviados | Criterio de Activación | Rol en Analítica |
 | :--- | :--- | :--- | :--- |
-| `complete_triage` | `triage_target`<br>`triage_reason`<br>`triage_modality`<br>`triage_schedule` | Paciente completa los 3 pasos del orientador y ve la recomendación clínica. | Medición de fricción del embudo y calificación de intención. |
-| `calculate_reimbursement` | `isapre`<br>`with_insurance`<br>`estimated_copay`<br>`estimated_reimburse` | Paciente selecciona su Isapre o activa Seguro Complementario. | Medición de interés económico y viabilidad de arancel. |
+| `schedule_cta` | `cta_id` | Clic en un enlace interno a `#orientador`, `#reservas` o `#contacto` (por ejemplo «Agendar consulta» en la política de privacidad). | Micro-conversión. No marcar como conversión de puja: el clic aún no abre WhatsApp ni correo. |
+
+`cta_id` solo dice en qué zona de la página estaba el botón. No usa el nombre del motivo clínico (`ansiedad`, `depresion`, etc.).
+
+El orientador y el simulador de reembolso siguen armando el mensaje de WhatsApp en el navegador. Ese texto lo envía la persona a WhatsApp si ella lo decide. No se manda a Google Analytics.
 
 ---
 
 ## 3. Configuración Paso a Paso en Plataformas de Google
 
-### Paso 1: Instalación de Etiquetas en `index.html` y Blog
+### Paso 1: Etiqueta instalada
 
-Inserta tu identificador de Google Analytics 4 (`G-XXXXXXXXXX`) y Google Ads (`AW-XXXXXXXXXX`) dentro de la etiqueta `<head>`:
+Propiedad GA4 `Centro Paz (centropaz.cl)` (`properties/571826162`), flujo `https://www.centropaz.cl`, ID `G-CDJNDTNRV1`.
+
+El snippet está en el `<head>` de las páginas públicas del sitio (no en las plantillas de Instagram ni en los paneles internos de `tools/`):
 
 ```html
-<!-- Google Tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CDJNDTNRV1"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
-  // Configuración GA4
-  gtag('config', 'G-XXXXXXXXXX');
-  // Configuración Google Ads (Reemplazar con tu ID de conversión)
-  gtag('config', 'AW-XXXXXXXXXX');
+  gtag('set', 'allow_google_signals', false);
+  gtag('set', 'allow_ad_personalization_signals', false);
+  gtag('config', 'G-CDJNDTNRV1');
 </script>
 ```
+
+Señales de Google y personalización de anuncios quedan apagadas: el sitio es de atención clínica y la medición es de estadísticas agregadas, no de remarketing. No hay etiqueta de Google Ads (`AW-`) hasta que exista un ID de conversión propio.
 
 ---
 
@@ -90,9 +96,7 @@ Inserta tu identificador de Google Analytics 4 (`G-XXXXXXXXXX`) y Google Ads (`A
 
 1. En GA4, ve a **Administrador** > **Vinculaciones de productos** > **Vinculaciones de Google Ads**.
 2. Haz clic en **Vincular** y selecciona tu cuenta de Google Ads (número de 10 dígitos).
-3. Habilita las opciones:
-   - *Habilitar la publicidad personalizada*.
-   - *Habilitar el etiquetado automático (Auto-tagging)*.
+3. Habilita el etiquetado automático (Auto-tagging). Deja desactivada la publicidad personalizada: esta propiedad no debe usarse para remarketing sobre temas de salud.
 
 ---
 
@@ -117,16 +121,9 @@ Inserta tu identificador de Google Analytics 4 (`G-XXXXXXXXXX`) y Google Ads (`A
 1. Abre `https://www.centropaz.cl/?debug=true` en Google Chrome.
 2. Abre la consola de desarrollo (`F12` o `Cmd + Option + J`).
 3. Haz clic en el botón de WhatsApp del Hero, del Orientador o de la Calculadora de Isapre.
-4. En la consola verás el log en tiempo real:
-   ```json
-   [CPAZ Analytics] Event: generate_lead {
-     event: "generate_lead",
-     lead_type: "whatsapp",
-     lead_source: "hero",
-     element_text: "Conversar por WhatsApp",
-     value: 45000,
-     currency: "CLP"
-   }
+4. En la consola verás solo el tipo de clic y la zona del botón, sin texto del mensaje:
+   ```
+   [CPAZ Analytics] generate_lead whatsapp banner
    ```
 5. En Google Analytics 4, ve a **Administrador** > **DebugView** para confirmar la recepción en vivo del evento.
 
