@@ -694,6 +694,10 @@ def generate_article_html(topic_key: str, topic: dict) -> str:
     </div>
     <div class="footer-bottom">
       <p>© 2026 Centro Paz · Valentina Castro Núñez. Registro Oficial SIS Nº 667344 · Superintendencia de Salud de Chile.</p>
+      <aside class="cpaz-trust-note" role="note" aria-label="Ayuda en crisis y confidencialidad">
+        <p>Si hay riesgo para tu vida o la de otra persona, llama al <a href="tel:*4141">*4141</a> (línea de prevención del suicidio, MINSAL, gratis, 24 h) o acude al servicio de urgencia más cercano. También puedes llamar a Salud Responde al <a href="tel:6003607777">600 360 7777</a>.</p>
+        <p>Toda conversación que tengas con nosotros queda estrictamente reservada y privada, a menos que exista un riesgo para tu vida o la de otras personas.</p>
+      </aside>
     </div>
   </footer>
 
@@ -892,6 +896,10 @@ def generate_blog_index_html(topics: dict) -> str:
     </div>
     <div class="footer-bottom">
       <p>© 2026 Centro Paz · Valentina Castro Núñez. Registro Oficial SIS Nº 667344 · Superintendencia de Salud de Chile.</p>
+      <aside class="cpaz-trust-note" role="note" aria-label="Ayuda en crisis y confidencialidad">
+        <p>Si hay riesgo para tu vida o la de otra persona, llama al <a href="tel:*4141">*4141</a> (línea de prevención del suicidio, MINSAL, gratis, 24 h) o acude al servicio de urgencia más cercano. También puedes llamar a Salud Responde al <a href="tel:6003607777">600 360 7777</a>.</p>
+        <p>Toda conversación que tengas con nosotros queda estrictamente reservada y privada, a menos que exista un riesgo para tu vida o la de otras personas.</p>
+      </aside>
     </div>
   </footer>
 
@@ -992,6 +1000,10 @@ def update_robots_txt():
     robots_path = ROOT / "robots.txt"
     content = """User-agent: *
 Allow: /
+
+# Herramientas internas: se permite el rastreo para que Google lea
+# la etiqueta noindex de cada página y las saque del índice.
+# Bloquear /tools/ impediría ver ese noindex.
 
 # Rastreo de Motores de IA y Búsqueda Conversacional
 User-agent: GPTBot

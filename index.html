@@ -53,7 +53,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Nunito+Sans:ital,opsz,wght@0,6..12,300..900;1,6..12,300..900&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="styles.css?v=20261018.3">
+  <link rel="stylesheet" href="styles.css?v=20261228.1">
   
   <!-- Google Rich Results & Knowledge Graph Multi-Schema -->
   <script type="application/ld+json">
@@ -209,7 +209,7 @@
       <nav>
         <ul class="nav-links" id="site-nav">
           <li><a href="index.html">Inicio</a></li>
-          <li><a href="#terapeuta">Sobre mí / Centro Paz</a></li>
+          <li><a href="#terapeuta">Conoce a Valentina</a></li>
           <li><a href="terapias.html">Terapias</a></li>
           <li><a href="mindfulness.html">Mindfulness</a></li>
           <li><a href="sanarte.html">San_Arte (Artesanías)</a></li>
@@ -429,14 +429,21 @@
     </div>
   </section>
 
-  <!-- 3. Sección Conoce a tu Terapeuta (Valentina Castro Núñez) -->
+  <!-- 3. Sección Conoce a Valentina (Valentina Castro Núñez) -->
   <section class="therapist-section" id="terapeuta">
     <div class="container">
       <div class="therapist-full-grid">
         <div class="therapist-photo-frame">
           <div class="therapist-portrait">
-            <div class="portrait-monogram">
-              <span>VC</span>
+            <!-- FOTO REAL: cuando llegue, guardar el archivo en assets/valentina/foto.jpg
+                 (o foto.webp) y reemplazar el monograma VC por:
+                 <img class="therapist-photo" src="assets/valentina/foto.jpg"
+                      alt="Valentina Castro Núñez, psicóloga clínica de Centro Paz"
+                      width="320" height="400" loading="lazy" decoding="async">
+                 Mientras no exista la foto, se mantiene el avatar de iniciales. -->
+            <div class="portrait-monogram" id="valentina-foto">
+              <span aria-hidden="true">VC</span>
+              <span class="visually-hidden">Valentina Castro Núñez</span>
             </div>
             <h3 style="font-size:1.5rem; margin-bottom:4px;">Valentina Castro Núñez</h3>
             <p style="color:var(--verde-dark); font-weight:700; font-size:1rem;">Psicóloga Clínica</p>
@@ -446,14 +453,32 @@
         </div>
 
         <div class="therapist-bio-content">
-          <div class="section-kicker">Tu Terapeuta</div>
+          <div class="section-kicker">Conoce a Valentina</div>
           <h2>Cercanía, confidencialidad y rigor profesional</h2>
           <p style="margin-bottom:16px;">
             Mi compromiso es ofrecerte un espacio donde puedas sentirte escuchado/a con total respeto y sin juicios. Cada proceso psicoterapéutico se construye de forma personalizada según tus necesidades y a tu propio ritmo.
           </p>
-          <p style="margin-bottom:24px;">
-            Trabajo desde un enfoque <strong>humanista e integrativo</strong>, con especialización en <strong>Hipnosis Ericksoniana</strong>, <strong>técnicas de Mindfulness</strong> y <strong>Arteterapia</strong>. Brindo atención individual a adultos y jóvenes (desde los 12 años en adelante) en modalidad <strong>Online para todo Chile</strong> y <strong>Presencial en Ñuñoa (Santiago)</strong>.
+          <p style="margin-bottom:16px;">
+            Trabajo desde un enfoque <strong>humanista e integrativo</strong>, con especialización en <strong>Hipnosis Ericksoniana</strong>, <strong>técnicas de Mindfulness</strong> y <strong>Arteterapia</strong>. Acompaño a personas adultas, adolescentes, niños y familias, incluyendo TEA y TDAH. Atención individual <strong>Online para todo Chile</strong> (desde los 12 años) y <strong>Presencial en Ñuñoa (Santiago)</strong>. Cada sesión dura 50 minutos y el arancel es <strong>$45.000</strong>.
           </p>
+          <ul class="therapist-audience" aria-label="A quién acompaña Valentina">
+            <li>Adultos</li>
+            <li>TEA / TDAH</li>
+            <li>Niños y adolescentes</li>
+            <li>$45.000 por sesión</li>
+          </ul>
+
+          <!-- VIDEO DE BIENVENIDA (30-60 s): cuando esté listo, guardar el archivo en
+               assets/valentina/bienvenida.mp4 (opcional: bienvenida.webm y poster foto.jpg)
+               y descomentar este bloque. No usar videos de stock ni de otras personas.
+          <figure class="therapist-welcome-video" id="valentina-video">
+            <video controls playsinline preload="none" poster="assets/valentina/foto.jpg" width="480" height="270">
+              <source src="assets/valentina/bienvenida.mp4" type="video/mp4">
+              Tu navegador no puede reproducir este video.
+            </video>
+            <figcaption>Un saludo breve de Valentina, de 30 a 60 segundos.</figcaption>
+          </figure>
+          -->
 
           <div class="therapist-creds">
             <div class="cred-card">
@@ -684,6 +709,10 @@
           <span>Escribir directo a Valentina (+56 9 6516 3893)</span>
         </a>
       </div>
+      <aside class="cpaz-trust-note" role="note" aria-label="Ayuda en crisis y confidencialidad">
+        <p>Si hay riesgo para tu vida o la de otra persona, llama al <a href="tel:*4141">*4141</a> (línea de prevención del suicidio, MINSAL, gratis, 24 h) o acude al servicio de urgencia más cercano. También puedes llamar a Salud Responde al <a href="tel:6003607777">600 360 7777</a>.</p>
+        <p>Toda conversación que tengas con nosotros queda estrictamente reservada y privada, a menos que exista un riesgo para tu vida o la de otras personas.</p>
+      </aside>
     </div>
   </section>
 
@@ -733,6 +762,13 @@
 
     <div class="container footer-bottom">
       <p>© 2026 Centro Paz (CPAZ) · Psicóloga Valentina Castro Núñez · Registro SIS Nº 667344 · Todos los derechos reservados. · <a href="privacidad.html">Privacidad</a> · <a href="blog/">Blog</a></p>
+      <aside class="cpaz-trust-note" role="note" aria-label="Ayuda en crisis y confidencialidad">
+        <p>Si hay riesgo para tu vida o la de otra persona, llama al <a href="tel:*4141">*4141</a> (línea de prevención del suicidio, MINSAL, gratis, 24 h) o acude al servicio de urgencia más cercano. También puedes llamar a Salud Responde al <a href="tel:6003607777">600 360 7777</a>.</p>
+        <p>Toda conversación que tengas con nosotros queda estrictamente reservada y privada, a menos que exista un riesgo para tu vida o la de otras personas.</p>
+      </aside>
+      <!-- App acompañante (hoy privada; activar solo cuando Nico autorice):
+      <p><a href="https://centro-paz.apps.grok.bot">App acompañante de Centro Paz</a></p>
+      -->
     </div>
   </footer>
 

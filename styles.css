@@ -4991,3 +4991,112 @@ footer {
     gap: 12px;
   }
 }
+
+/* ----------------------------------------------------
+   CONFIANZA CLÍNICA: crisis, confidencialidad, foto/video
+---------------------------------------------------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cpaz-trust-note {
+  max-width: 720px;
+  margin: 20px auto 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #F7F4EE;
+  color: #3D3834;
+  border: 1px solid #E4DDD2;
+  text-align: left;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.cpaz-trust-note p {
+  color: #3D3834;
+  font-size: 0.88rem;
+  max-width: none;
+  margin: 0 0 8px;
+  line-height: 1.5;
+}
+
+.cpaz-trust-note p:last-child {
+  margin-bottom: 0;
+}
+
+.cpaz-trust-note a {
+  color: #223F16;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.cta-banner .cpaz-trust-note {
+  margin-top: 28px;
+}
+
+.cta-banner .cpaz-trust-note p {
+  color: #3D3834;
+  font-size: 0.88rem;
+  max-width: none;
+  margin: 0 0 8px;
+}
+
+footer .cpaz-trust-note,
+.main-footer .cpaz-trust-note,
+.landing-footer .cpaz-trust-note {
+  margin-top: 24px;
+}
+
+.therapist-photo {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+}
+
+.therapist-welcome-video {
+  margin: 20px 0 0;
+  width: 100%;
+}
+
+.therapist-welcome-video video {
+  width: 100%;
+  max-height: 360px;
+  border-radius: var(--radius-md);
+  background: #1F261D;
+}
+
+.therapist-welcome-video figcaption {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--gris);
+}
+
+.therapist-audience {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.therapist-audience li {
+  background: var(--verde-light);
+  color: var(--verde-dark);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
