@@ -1,16 +1,18 @@
 Foto y video de Valentina — Centro Paz
 
-Foto real (ya publicada en el inicio, bloque #valentina-foto):
+Foto real (inicio, bloque #valentina-foto):
 - assets/valentina/foto.webp  (formato liviano)
 - assets/valentina/foto.jpg   (respaldo)
 - Retrato 400x400, sin recorte de la cara.
 - Alt: "Valentina Castro Núñez, psicóloga clínica de Centro Paz"
 
-Video de bienvenida: todavía no se activa.
-El video será un avatar con IA y falta el consentimiento de Valentina.
-Cuando Nico y Valentina lo autoricen:
-- Guardar assets/valentina/bienvenida.mp4
-- Descomentar el bloque #valentina-video en index.html
-- Se puede usar foto.jpg como poster.
+Video de bienvenida (inicio, bloque #valentina-video):
+- assets/valentina/bienvenida.mp4
+- Vertical 9:16, 51 segundos, H.264 + AAC.
+- Avatar con inteligencia artificial de Valentina Castro Núñez, con etiqueta permanente de IA y subtítulos quemados.
+- Poster: assets/valentina/bienvenida_poster.jpg
+- En la página: controles, playsinline, preload="none", sin autoplay.
+- Pie visible: "Video generado con inteligencia artificial, con autorización de Valentina Castro Núñez."
+- Nico aprobó publicarlo. El consentimiento de Valentina queda indicado en el pie y en la etiqueta del video.
 
 No usar fotos de stock ni de otras personas.
