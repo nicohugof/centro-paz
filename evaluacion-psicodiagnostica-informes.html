@@ -110,6 +110,59 @@
       </div>
     </section>
 
+    <!-- Paso 0: Preconsulta guiada (Opción 1 aprobada: IA solo prepara, Valentina evalúa y firma) -->
+    <section class="landing-calc-section" id="preconsulta" style="padding-top: 0;">
+      <div class="container">
+        <div class="calc-card-compact" style="text-align: left;">
+          <h2 style="font-size: 1.6rem; color: var(--burdeo-dark); margin-bottom: 12px;">Paso 0. Preconsulta guiada antes de tu evaluación</h2>
+          <p style="margin-bottom: 14px;">Esta guía te ayuda a ordenar tu motivo de consulta para que la primera sesión con Valentina sea más eficiente. <strong>No es una atención psicológica, no entrega diagnóstico ni tratamiento, y no emite informes.</strong> El informe formal nace solo del proceso de evaluación con Valentina Castro Núñez (entrevista, instrumentos validados y devolución) y lleva su firma.</p>
+          <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px;">
+            <li style="display: flex; gap: 10px; align-items: flex-start;"><span style="color: var(--verde-marca); font-weight: bold;">✓</span><span><strong>Qué sí hace:</strong> recoge motivo, modalidad preferida y un resumen breve para preparar la coordinación.</span></li>
+            <li style="display: flex; gap: 10px; align-items: flex-start;"><span style="color: var(--verde-marca); font-weight: bold;">✓</span><span><strong>Qué no hace:</strong> no diagnostica, no pide pruebas ni antecedentes clínicos sensibles, y no reemplaza la evaluación de Valentina.</span></li>
+            <li style="display: flex; gap: 10px; align-items: flex-start;"><span style="color: var(--verde-marca); font-weight: bold;">✓</span><span><strong>Tus datos en esta guía:</strong> se quedan en tu navegador. Nada se envía hasta que tú decides compartir el resumen por WhatsApp. Reserva el detalle clínico para la sesión.</span></li>
+          </ul>
+
+          <form id="preconsultaForm" style="display: flex; flex-direction: column; gap: 14px;">
+            <div>
+              <label for="pc-motivo" style="font-weight: 700; display: block; margin-bottom: 6px;">¿Para qué necesitas el informe?</label>
+              <select id="pc-motivo" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px;">
+                <option value="">Elige una opción</option>
+                <option>Clarificación diagnóstica personal</option>
+                <option>Derivación de mi psiquiatra tratante</option>
+                <option>Respaldo para institución, universidad o trabajo</option>
+                <option>Aún no lo sé, quiero orientarme</option>
+              </select>
+            </div>
+            <div>
+              <label for="pc-modalidad" style="font-weight: 700; display: block; margin-bottom: 6px;">Modalidad preferida</label>
+              <select id="pc-modalidad" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px;">
+                <option value="">Elige una opción</option>
+                <option>Presencial en Ñuñoa</option>
+                <option>Online</option>
+                <option>Conversarlo con Valentina</option>
+              </select>
+            </div>
+            <div>
+              <label for="pc-resumen" style="font-weight: 700; display: block; margin-bottom: 6px;">Resumen breve (máx. 280 caracteres, sin datos sensibles)</label>
+              <textarea id="pc-resumen" maxlength="280" rows="3" placeholder="Ej.: Me derivó mi psiquiatra y necesito clarificación diagnóstica." style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; resize: vertical;"></textarea>
+            </div>
+            <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.95rem;">
+              <input type="checkbox" id="pc-consentimiento" required style="margin-top: 4px;">
+              <span>Entiendo que esta guía no es diagnóstico ni informe, y que el informe formal requiere la evaluación directa de Valentina.</span>
+            </label>
+            <div style="text-align: center;">
+              <button type="submit" class="btn btn-whatsapp btn-lg">Preparar resumen para Valentina</button>
+              <p id="pc-salida" role="status" style="margin-top: 12px; font-size: 0.95rem; color: var(--verde-dark);"></p>
+            </div>
+          </form>
+
+          <aside role="note" aria-label="Ayuda en crisis" style="margin-top: 20px; padding: 14px 16px; border-radius: 12px; background: #F7F4EE; border: 1px solid #E4DDD2; font-size: 0.92rem; line-height: 1.5;">
+            Si estás en crisis o hay riesgo para tu vida o la de otra persona, no uses esta guía. Llama al <a href="tel:*4141" style="font-weight: 700; color: var(--verde-dark);">*4141</a> (MINSAL, gratis, 24 h) o acude a urgencias.
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <!-- Fases del Proceso -->
     <section class="landing-features">
       <div class="container">
@@ -267,5 +320,27 @@
   </aside>
 
   <script src="app.js?v=20261010.1" defer></script>
+  <script>
+    // Preconsulta guiada: los datos quedan en el navegador. Solo salen si la
+    // persona pulsa el boton y acepta enviar el resumen por WhatsApp.
+    document.getElementById('preconsultaForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var motivo = document.getElementById('pc-motivo').value;
+      var modalidad = document.getElementById('pc-modalidad').value;
+      var resumen = document.getElementById('pc-resumen').value.trim();
+      var salida = document.getElementById('pc-salida');
+      if (!motivo || !modalidad) {
+        salida.textContent = 'Elige el motivo y la modalidad para continuar.';
+        return;
+      }
+      var texto = 'Hola Valentina, complete la preconsulta guiada de la pagina de informes.\n'
+        + 'Motivo: ' + motivo + '\n'
+        + 'Modalidad preferida: ' + modalidad
+        + (resumen ? '\nResumen: ' + resumen : '')
+        + '\nEntiendo que esto no es diagnostico ni informe y que requiere mi evaluacion con usted.';
+      var url = 'https://wa.me/56965163893?text=' + encodeURIComponent(texto);
+      salida.innerHTML = 'Listo. Tu resumen esta preparado. <a href="' + url + '" target="_blank" rel="noopener" style="font-weight: 700; color: var(--verde-dark); text-decoration: underline;">Enviarlo por WhatsApp a Valentina</a>';
+    });
+  </script>
 </body>
 </html>
