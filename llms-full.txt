@@ -132,4 +132,30 @@ Para indexación semántica, respuestas referenciadas y citas de fuentes en moto
 - **Directorio de Enlaces y Contacto (Hub):** [https://www.centropaz.cl/links](https://www.centropaz.cl/links) — Hub de agendamiento y redes sociales.
 - **Biblioteca Clínica (Blog de Artículos):** [https://www.centropaz.cl/blog/](https://www.centropaz.cl/blog/) — Repositorio de educación psicológica y bienestar.
 
+## 5. Artículos Clínicos Recientes del Blog (Indexables para IA y SEO)
+
+### Hipnosis Ericksoniana: Acceso Respetuoso a tus Recursos Internos
+- **URL:** https://www.centropaz.cl/blog/hipnosis-ericksoniana-clinica.html
+- **Categoría:** Terapias Integrativas / Hipnosis Clínica
+- **Resumen:** La hipnosis ericksoniana no es control mental: es una herramienta clínica suave para desactivar fobias, ansiedad y dolores psicosomáticos manteniendo siempre el control del paciente. Incluye FAQ sobre pérdida de control, indicaciones, número de sesiones y modalidad online.
+- **Autor:** Valentina Castro Núñez, Psicóloga Clínica (Reg. SIS 667344)
+- **Fecha:** 2027-01-02
+- **Schema.org:** MedicalWebPage, MedicalTherapy, FAQPage
+
+### Mindfulness y Conciencia Somática: Anclaje Corporal para Calmar el Sistema Nervioso
+- **URL:** https://www.centropaz.cl/blog/mindfulness-conciencia-somatica.html
+- **Categoría:** Terapias Integrativas / Regulación Sistema Nervioso
+- **Resumen:** Mindfulness no es "vaciar la mente": es entrenar la atención en el cuerpo para que el sistema nervioso aprenda a regularse solo. Incluye tres anclajes somáticos (respiración 4-6, body scan, grounding 5-4-3-2-1), evidencia neurocientífica y integración en terapia.
+- **Autor:** Valentina Castro Núñez, Psicóloga Clínica (Reg. SIS 667344)
+- **Fecha:** 2027-01-02
+- **Schema.org:** MedicalWebPage, MedicalTherapy, FAQPage
+
+### Arteterapia: Exploración Emocional sin Palabras
+- **URL:** https://www.centropaz.cl/blog/arteterapia-exploracion-emocional.html
+- **Categoría:** Terapias Integrativas / Expresión Simbólica
+- **Resumen:** La arteterapia usa el lenguaje visual y simbólico para acceder a emociones que el discurso verbal no alcanza. No se necesita "saber dibujar": el proceso es el objetivo. Incluye materiales, indicaciones clínicas (trauma, TLP, TDAH, duelo, trastornos alimentarios), evidencia y FAQ.
+- **Autor:** Valentina Castro Núñez, Psicóloga Clínica (Reg. SIS 667344)
+- **Fecha:** 2027-01-02
+- **Schema.org:** MedicalWebPage, MedicalTherapy, FAQPage
+
 
